@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subhajit Pradhan · Full-Stack Product Engineer</title>
+<script>
+  const root = document.documentElement;
+  const preference = matchMedia('(prefers-color-scheme: dark)');
+  let choice;
+  try { choice = localStorage.getItem('profile-theme'); } catch {}
+  root.dataset.theme = choice || (preference.matches ? 'dark' : 'light');
+</script>
+<style>
+  * { box-sizing:border-box }
+  :root {
+    color-scheme: light;
+    --bg:#e9efeb; --dot:#cdd9d2; --card:#fff; --ink:#152821;
+    --muted:#52645f; --line:#dfe6e2; --chip:#f5f8f6;
+    --accent:#17674e; --action:#154c3d; --on-action:#fff;
+  }
+  :root[data-theme=dark] {
+    color-scheme: dark;
+    --bg:#0d151e; --dot:#23303d; --card:#182330; --ink:#f3f7fa;
+    --muted:#b1c2d0; --line:#344456; --chip:#213040;
+    --accent:#82debc; --action:#90e2c3; --on-action:#102e27;
+  }
+  body {
+    margin:0; min-height:100vh; min-height:100svh; display:grid; place-items:center;
+    background:radial-gradient(var(--dot) .85px,transparent 1px) center/17px 17px var(--bg);
+    color:var(--ink); padding:24px 14px;
+    font:16px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  }
+  main {
+    width:min(100%,508px); min-width:0; border-radius:26px;
+    background:var(--card); box-shadow:0 24px 60px -18px #102f2938,0 3px 10px #122a2310,0 0 0 1px #233d3210;
+    --pad:clamp(20px,6vw,34px);
+  }
+  header { position:relative }
+  canvas { display:block; image-rendering:pixelated; width:100%; border-radius:26px 26px 0 0 }
+  button,a { color:inherit; font:inherit; text-decoration:none; cursor:pointer; touch-action:manipulation }
+  button { padding:0; border:0 }
+  svg:where(:not([fill])) { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+  #theme {
+    position:absolute; top:16px; right:16px; display:flex; padding:4px;
+    border-radius:30px; background:#ffffffc9; color:#354e54; box-shadow:0 2px 8px #172f4820;
+  }
+  #theme svg { width:36px; height:36px; padding:8px; border-radius:50% }
+  [data-theme=light] #theme svg:first-child { background:white; color:#af5600; box-shadow:0 1px 5px #13273c30 }
+  [data-theme=dark] #theme { background:#0d172bcf; color:#c2d0e5 }
+  [data-theme=dark] #theme svg:last-child { background:#455678; color:white }
+  section { padding:0 var(--pad); position:relative }
+  .intro { display:flex; align-items:flex-end; justify-content:space-between; margin-top:-52px }
+  #avatar { width:108px; height:108px; border:5px solid var(--card); border-radius:50%; background:#ffd99a }
+  .status { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--accent); font-weight:600; margin-bottom:9px }
+  .status::before { content:""; width:8px; height:8px; border-radius:50%; background:#23ad73; box-shadow:0 0 0 4px #2ec58622 }
+  h1 { margin:16px 0 2px; font-size:clamp(26px,7.7vw,36px); line-height:1.16; letter-spacing:-.045em }
+  p { margin:0 }
+  .role { font-size:clamp(16px,4.6vw,19px); letter-spacing:-.02em; font-weight:500 }
+  .meta,.meta span,li,.actions,footer,a,button { display:flex; align-items:center; justify-content:center }
+  .meta { justify-content:start; flex-wrap:wrap; gap:6px 16px; font-size:14px; color:var(--muted); margin-top:10px }
+  .meta span { gap:6px }
+  .meta svg { width:16px; height:16px }
+  ul { list-style:none; padding:0; margin:24px 0 28px; display:flex; flex-wrap:wrap; gap:8px }
+  li { gap:7px; font-size:14px; font-weight:500; padding:7px 12px; border:1px solid var(--line); background:var(--chip); border-radius:10px }
+  li svg { width:18px; height:18px }
+  .actions { gap:10px }
+  .actions>* { height:50px; border-radius:13px; gap:10px; font-weight:600 }
+  .actions a { flex:1; background:var(--action); color:var(--on-action) }
+  #copy { width:52px; border:1px solid var(--line); background:var(--card) }
+  footer { margin-top:26px; padding:13px 0; border-top:1px solid var(--line); justify-content:space-between }
+  footer a { min-height:44px; gap:7px; font-size:14px; font-weight:600; color:var(--muted) }
+  footer svg { width:18px; height:18px }
+  :focus-visible { outline:3px solid #268af5; outline-offset:3px }
+  footer a:hover { color:var(--accent); text-decoration:underline; text-underline-offset:4px }
+  #copy:hover { background:var(--chip) }
+  .actions a:hover, #theme:hover { filter:brightness(1.12) }
+  #notice { position:absolute; right:var(--pad); bottom:132px; background:var(--ink); color:var(--card); padding:8px 12px; border-radius:9px; font-size:14px; overflow-wrap:anywhere; max-width:85% }
+  #notice:empty { display:none }
+  @media(max-width:440px) {
+    .intro { margin-top:-38px }
+    #avatar { width:86px; height:86px; border-width:4px }
+    #theme { top:10px; right:10px }
+    .status,footer a,.meta { font-size:13px }
+    ul { gap:6px; margin:20px 0 24px }
+    li { padding:6px 8px; gap:5px; font-size:13px }
+    footer a { gap:4px }
+    footer { margin-top:22px }
+  }
+  @media(max-width:380px) {
+    footer a { flex-direction:column }
+    .meta { gap:4px 9px }
+    li { font-size:12px; padding:6px 5px }
+    li svg { width:15px }
+  }
+  @media(max-width:345px) {
+    li svg { display:none }
+    li { padding:6px 7px }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    button,.actions a { transition:transform .15s,background-color .2s }
+    button:active,.actions a:active { transform:scale(.97) }
+  }
+</style>
+</head>
+<body>
+<main aria-labelledby="name">
+  <header>
+    <canvas id="scene" width="254" height="94" aria-hidden="true"></canvas>
+    <button id="theme" type="button" role="switch" aria-label="Dark mode">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+    </button>
+  </header>
+  <section aria-label="Profile">
+    <div class="intro">
+      <canvas id="avatar" width="32" height="32" aria-hidden="true"></canvas>
+      <span class="status">Open to work</span>
+    </div>
+    <h1 id="name">Subhajit Pradhan</h1>
+    <p class="role">Full-Stack Product Engineer</p>
+    <p class="meta">
+      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>Bhubaneswar, India</span>
+      <span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg><time></time> IST</span>
+    </p>
+    <ul aria-label="Technical skills">
+      <li><svg aria-hidden="true" fill="none" viewBox="0 0 20 20"><rect width="20" height="20" rx="3" fill="#3178c6"/><text x="3" y="17" fill="white" font-family="Arial,sans-serif" font-weight="bold" font-size="12">TS</text></svg>TypeScript</li>
+      <li><svg aria-hidden="true" fill="none" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="currentColor"/><path stroke="var(--card)" stroke-width="1.5" d="M6 14V6l10 12M14 6v6"/></svg>Next.js</li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="#386d98" stroke="white" stroke-width="1.1"><path d="M11 16Q7 20 5 17C3 14-2 1 6 2l5 1Q24-2 22 7l-3 8 4 1q-2 3-7 2-1 5-4 4Z"/><path d="M10 17q-7 1-3-10 3-8 11 0-4-1-3 7l1 4m-9-9q4-2 4 2l-1 4q-6 6-6 2l4-2m3 1 1 6"/></svg>PostgreSQL</li>
+    </ul>
+    <div class="actions">
+      <a id="email" href="mailto:subhajitpradhan310@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email me</a>
+      <button id="copy" aria-label="Copy email address" title="Copy email address"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-2-3-2H6Q3 3 3 6v6q0 3 2 3"/></svg></button>
+    </div>
+    <div id="notice" role="status"></div>
+    <footer>
+      <a href="https://github.com/subhajitlucky"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.2.8-.6v-2.1c-3 .7-3.7-1.3-3.7-1.3-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5-1.2-5-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 1-.3 3.1 1.2a11 11 0 0 1 5.6 0C17 4.8 18 5.1 18 5.1c.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5 5.5.4.4.7 1 .7 2v3.2c0 .4.2.7.8.6A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/subhajitlucky"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="1" y="1" width="22" height="22" rx="3"/><path fill="var(--card)" d="M5 9h3v10H5zm5 0h3v1.4C15 7.5 20 8 20 13v6h-3v-5c0-3.3-4-3.3-4 0v5h-3Z"/><circle fill="var(--card)" cx="6.5" cy="6" r="1.7"/></svg>LinkedIn</a>
+      <a href="https://subhajitpradhan.vercel.app"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>Portfolio</a>
+    </footer>
+  </section>
+</main>
+<script>
+  // A small sprite, centered one row at a time.
+  const portrait = document.querySelector('#avatar').getContext('2d');
+  const palette = {h:'#211f29',b:'#44343a',s:'#e8a168',d:'#ab5c42',w:'#fff3dc',g:'#277865',l:'#50a78b',t:'#193c39'};
+  [
+    '', '', 'hhhhhh  hh','hhhhhhhhhhhhhh','hhbbbhhhhhhhhhh','hhhhhhhhhhhhhhhhh',
+    'hhhbhhhhhhhhhhhhhhh','hhhhhhhhhhhhhhhhhhhh','hhhhhhhhhhsshhhhhhhh',
+    'hhhhhhhhhsssssshhhhh','hhhhhhssssssssssshhh','hhhhsssssssssssssshh',
+    'hhhsshhhsssssshhhshh','hhhssssssssssssssshh','hhhhhhhhhhsshhhhhhhhh',
+    'dsshhwwwwwhhhwwwwwhhss','dsshhwwhhwhshwwhhwhhss','ddshhwwhhwhshwwhhwhhsd',
+    'ddshhhhhhhssshhhhhhssd','shsssssssdsssssssh','hhsssssssssssssshh',
+    'hhssshhhhhhhssshh','hhhsswwwwwsshhh','hhhhsssssshhhh','tggdhhhhhhhhdggt',
+    'tglggddddddddgglgt','tgglggtssssstgglggt','tgggglggttttgglggggt',
+    'tgggggglgggglggggggt','tgggggggwggggwgggggggt','tggggggggwggggwggggggggt','tgggggggggwggggwgggggggggt'
+  ].forEach((row,y) => [...row].forEach((pixel,x) => {
+    if (!palette[pixel]) return;
+    portrait.fillStyle = palette[pixel];
+    portrait.fillRect(Math.floor((32-row.length)/2)+x,y,1,1);
+  }));
+
+  function landscape(night) {
+    const ctx = document.querySelector('#scene').getContext('2d');
+    const color = (day,dark) => night ? dark : day;
+    function block(x,y,w,h,fill) {
+      ctx.fillStyle=fill;
+      ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));
+    }
+    // Keep the terrain identical on every switch.
+    let seed=32;
+    const random=()=> (seed=seed*16807%2147483647)/2147483647;
+    const sky=ctx.createLinearGradient(0,0,0,60);
+    sky.addColorStop(0,color('#78c7ea','#111939'));
+    sky.addColorStop(.68,color('#ffe2ac','#604f93'));
+    sky.addColorStop(1,color('#ffb77a','#d08199'));
+    block(0,0,254,94,sky);
+    if(night) for(let i=0;i<85;i++) block(random()*254,random()*42,1,1,'#fffbde');
+    for(let y=-11;y<=11;y++){
+      const r=Math.round(Math.sqrt(125-y*y));
+      block(137-r,29+y,2*r+1,1,color('#fff8cb','#fff5df'));
+    }
+    for(const [x,y,w] of [[8,19,40],[66,10,27],[102,32,22],[159,21,38],[211,34,36]]){
+      const cloud=color('#fff1d3','#9d82b9');
+      block(x,y,w,2,cloud); block(x+w*.3,y-3,w*.52,3,cloud);
+      block(x+w*.5,y-5,w*.21,2,cloud); block(x-8,y+4,w*.55,1,cloud);
+    }
+    seed=35;
+    // Layer the mountain silhouettes from the far shore forward.
+    function ridge(points,base,fill,shade) {
+      for(let i=1;i<points.length;i++){
+        const [a,b]=points[i-1], [c,d]=points[i];
+        for(let x=a;x<c;x++){
+          const y=b+(d-b)*(x-a)/(c-a)+random()*1.6;
+          block(x,y,1,base-Math.round(y),b<d ? shade : fill);
+        }
+      }
+    }
+    ridge([[0,28],[25,40],[61,24],[80,39],[95,32],[126,50],[160,34],[170,39],[191,27],[230,44],[254,30]],64,color('#779aa8','#484679'),color('#a2afb1','#605589'));
+    ridge([[0,47],[37,33],[86,53],[102,48],[132,59],[185,42],[202,47],[254,29]],64,color('#467d84','#323c68'),color('#548e91','#414f80'));
+    const water=ctx.createLinearGradient(0,62,0,94);
+    water.addColorStop(0,color('#a2d6c5','#746999'));
+    water.addColorStop(1,color('#36858b','#203965'));
+    block(0,62,254,32,water);
+    for(let i=0;i<155;i++) block(random()*254,62+random()*32,2+random()*12,1,i%2?'#ffffff36':'#09274724');
+    for(let i=0;i<48;i++) block(128+random()*14,62+random()*30,2+random()*11,1,color('#ffe3a3','#ffe6cfad'));
+    function pine(x,y,h,fill){
+      block(x-1,y-h,2,h,fill);
+      for(let j=2;j<h*.91;j++){
+        const r=Math.floor(j*.21*(.65+(j%(h/5))/(h/5)*.55));
+        block(x-r,y-h+j,2*r+1,1,fill);
+      }
+    }
+    for(const [side,extent] of [[1,110],[-1,98]]){
+      for(let i=0;i<extent;i++){
+        const x=side===1?i:253-i;
+        const y=63+Math.floor((extent-i)*.12);
+        const forest=color('#215b5c','#202e51');
+        block(x,59,1,y-59,forest);
+        if(i%3===0) pine(x,62,4+(extent-i)*(.12+random()*.21),forest);
+      }
+    }
+    const near=color('#103e40','#0d1a32');
+    ridge([[0,62],[40,74],[79,80],[98,94],[156,95],[180,83],[200,77],[254,68]],96,near,near);
+    for(const x of [1,14,28,39,55,69,186,225,233,248,254])
+      pine(x,83,15+Math.abs(x-130)*.3+random()*19,near);
+    // Lakeside cabin and lit windows.
+    block(194,66,25,13,'#7d4335'); block(210,55,4,9,near);
+    for(let j=0;j<12;j++) block(201-j,56+j,11+2*j,1,color('#bb5236','#633950'));
+    block(190,67,33,2,'#482d32'); block(204,70,5,9,near);
+    for(const x of [196,212]) block(x,71,5,4,'#ffda75');
+    for(const [x,y] of [[79,23],[88,18],[96,24]]){
+      block(x,y,2,1,near); block(x+2,y+1,2,1,near); block(x+4,y,2,1,near);
+    }
+  }
+
+  const toggle=document.querySelector('#theme');
+  function setTheme(value) {
+    root.dataset.theme=value;
+    toggle.setAttribute('aria-checked',value==='dark');
+    landscape(value==='dark');
+  }
+  setTheme(root.dataset.theme);
+  toggle.onclick=()=>{
+    choice=root.dataset.theme==='light'?'dark':'light';
+    setTheme(choice);
+    try { localStorage.setItem('profile-theme',choice); } catch {}
+  };
+  preference.onchange=event=>{
+    if(!choice) setTheme(event.matches?'dark':'light');
+  };
+
+  const clock=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'});
+  function updateTime(){ document.querySelector('time').textContent=clock.format(new Date()); }
+  updateTime();
+  setInterval(updateTime,1000);
+
+  const notice=document.querySelector('#notice');
+  let timer;
+  document.querySelector('#copy').onclick=async()=>{
+    const email=document.querySelector('#email').href.slice(7);
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(email);
+      notice.textContent='Email copied!';
+      timer=setTimeout(()=>notice.textContent='',2300);
+    } catch {
+      notice.textContent=email;
+      const range=document.createRange();
+      range.selectNodeContents(notice);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      timer=setTimeout(()=>notice.textContent='',15000);
+    }
+  };
+</script>
+</body>
+</html>
